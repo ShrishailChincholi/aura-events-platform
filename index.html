@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aura — discover and book extraordinary events." />
+  <title>Aura · modern events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Aura home"><span class="brand-mark">A</span>AURA</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#events">Explore</a>
+      <a href="#categories">Categories</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="button button-coral" data-scroll="booking">Book a ticket <span>↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> The season is calling</p>
+        <h1>Make room for <em>the moment.</em></h1>
+        <p class="hero-text">A curated collection of music, ideas, movement, and memories—waiting for you in the city.</p>
+        <div class="hero-actions">
+          <button class="button button-coral" data-scroll="events">Find your next event <span>↓</span></button>
+          <button class="button button-outline" data-scroll="how-it-works">How it works <span>→</span></button>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract event poster artwork">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="art-label top-label">VOL. 08<br><b>2026</b></div>
+        <div class="art-label bottom-label">LIVE<br>IN COLOR</div>
+        <div class="hero-event">
+          <span>★ FEATURED</span>
+          <strong>Midnight<br>at the Museum</strong>
+          <small>28 AUG · 8 PM</small>
+        </div>
+      </div>
+      <div class="hero-footer">
+        <span>SCROLL TO DISCOVER <b>↓</b></span>
+        <span>CURATED EVENTS<br>FOR CURIOUS HUMANS</span>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section" id="events">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Happening soon</p>
+          <h2>Find your <em>spark.</em></h2>
+        </div>
+        <p>From electric nights to unhurried mornings, choose the moments you'll remember.</p>
+      </div>
+      <div class="filters" aria-label="Event filters">
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search events, artists, venues..." />
+        </label>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="Music">Music</option>
+          <option value="Art & Culture">Art & Culture</option>
+          <option value="Wellness">Wellness</option>
+          <option value="Food & Drink">Food & Drink</option>
+        </select>
+        <select id="dateFilter" aria-label="Filter by date">
+          <option value="all">Any date</option>
+          <option value="weekend">This weekend</option>
+          <option value="september">September</option>
+          <option value="october">October</option>
+        </select>
+      </div>
+      <div class="event-grid" id="eventGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No events found. Try another search or filter.</p>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore by feeling</p>
+          <h2>Whatever moves <em>you.</em></h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        <button class="category-card music" data-category="Music">
+          <span>01</span>
+          <strong>Music</strong>
+          <i>→</i>
+        </button>
+        <button class="category-card culture" data-category="Art & Culture">
+          <span>02</span>
+          <strong>Art & Culture</strong>
+          <i>→</i>
+        </button>
+        <button class="category-card wellness" data-category="Wellness">
+          <span>03</span>
+          <strong>Wellness</strong>
+          <i>→</i>
+        </button>
+        <button class="category-card food" data-category="Food & Drink">
+          <span>04</span>
+          <strong>Food & Drink</strong>
+          <i>→</i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Spotlight Section -->
+    <section class="spotlight">
+      <div class="spotlight-art">
+        <div class="spotlight-circle">SEPT<br>21</div>
+        <p>ONE NIGHT<br>ONLY</p>
+      </div>
+      <div class="spotlight-copy">
+        <p class="eyebrow">Editor's pick</p>
+        <h2>An evening<br>of <em>beautiful noise.</em></h2>
+        <p>Five boundary-pushing artists. One old observatory. An unrepeatable collision of sound, light and sky.</p>
+        <button class="button button-light" data-book="afterlight">Explore Afterlight <span>↗</span></button>
+      </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking section" id="booking">
+      <div class="booking-intro">
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Your seat is<br><em>waiting.</em></h2>
+        <p>Choose an event, bring your people, and we'll handle the rest.</p>
+        <div class="booking-points">
+          <span>✦ Instant confirmation</span>
+          <span>✦ Secure checkout</span>
+          <span>✦ Easy transfers</span>
+        </div>
+      </div>
+      <form class="booking-form" id="bookingForm" novalidate>
+        <h3>Reserve your tickets</h3>
+        <div class="form-row">
+          <label>Full name
+            <input name="name" type="text" placeholder="Your name" required />
+          </label>
+          <label>Email address
+            <input name="email" type="email" placeholder="you@email.com" required />
+          </label>
+        </div>
+        <label>Choose an event
+          <select name="event" id="bookingEvent" required>
+            <option value="">Select an event</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>Tickets
+            <select name="tickets" required>
+              <option value="1">1 ticket</option>
+              <option value="2">2 tickets</option>
+              <option value="3">3 tickets</option>
+              <option value="4">4 tickets</option>
+            </select>
+          </label>
+          <label>Phone number
+            <input name="phone" type="tel" placeholder="+91 00000 00000" required />
+          </label>
+        </div>
+        <label class="check">
+          <input name="terms" type="checkbox" required />
+          <span>I agree to receive my booking confirmation and event updates.</span>
+        </label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="button button-coral full" type="submit">Continue to checkout <span>→</span></button>
+      </form>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <p class="eyebrow">Simple by design</p>
+      <div class="steps">
+        <div>
+          <span>01</span>
+          <h3>Discover</h3>
+          <p>Browse experiences picked for every kind of curiosity.</p>
+        </div>
+        <div>
+          <span>02</span>
+          <h3>Reserve</h3>
+          <p>Book in a few taps with clear pricing and no surprises.</p>
+        </div>
+        <div>
+          <span>03</span>
+          <h3>Show up</h3>
+          <p>Your tickets arrive instantly. All that's left is to be there.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-mark">A</span>AURA</a>
+    <p>For the moments that make the city feel alive.</p>
+    <div class="footer-links">
+      <a href="#events">Events</a>
+      <a href="#booking">Tickets</a>
+      <a href="mailto:hello@aura.events">Contact</a>
+      <a href="#home">Instagram ↗</a>
+    </div>
+    <small>© 2026 Aura Events. Made for going out.</small>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="eventModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="Close event details">×</button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-content">
+        <p class="eyebrow" id="modalCategory"></p>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div class="detail-list" id="modalDetails"></div>
+        <div class="modal-bottom">
+          <strong id="modalPrice"></strong>
+          <button class="button button-coral" id="modalBook">Book tickets <span>→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status">
+    <span>✓</span>
+    <div>
+      <strong>You're on the list!</strong>
+      <p>Check your inbox for booking details.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
