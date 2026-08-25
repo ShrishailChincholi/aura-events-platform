@@ -1,5 +1,8 @@
 # Pulse — Event Booking Platform
 
+## 🌐 Live Demo
+https://aura-events-platform.onrender.com
+
 A responsive, single-page event discovery and ticket reservation experience.
 
 ## Run it
